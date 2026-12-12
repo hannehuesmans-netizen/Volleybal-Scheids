@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Scheids</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Scheids">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#12304f">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<style>
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif; color: #1b2430; }
+.slide { width: 720px; height: 1280px; position: relative; overflow: hidden;  background: #fbfaf7; padding: 64px 48px 48px 56px; }
+.slide:last-child { page-break-after: auto; }
+.band { position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: #e8772e; }
+.step { font-size: 20px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #e8772e; margin-bottom: 6px; }
+h1 { font-size: 46px; line-height: 1.1; margin-bottom: 26px; color: #12304f; }
+.cols { display: flex; flex-direction: column; gap: 22px; }
+h2 { font-size: 27px; color: #12304f; margin: 4px 0 10px; padding-bottom: 6px; border-bottom: 2px solid #d9dde3; }
+h2 .r { float: right; font-size: 18px; font-weight: 700; color: #e8772e; padding-top: 8px; }
+ul { list-style: none; }
+li { font-size: 29px; line-height: 1.3; padding: 8px 0 8px 32px; position: relative; }
+li::before { content: ""; position: absolute; width: 10px; height: 10px; background: #e8772e; border-radius: 50%; top: 22px; left: 8px; }
+li .sub { display: block; font-size: 22px; color: #5a6676; }
+ul.timed li { padding-right: 96px; }
+li .tm { position: absolute; right: 0; top: 14px; font-size: 19px; font-weight: 700; color: #e8772e; }
+b { color: #12304f; }
+.hl { background: #fde6d4; padding: 0 6px; border-radius: 4px; }
+.foot { position: absolute; bottom: 22px; right: 40px; font-size: 16px; color: #8a94a3; }
+.note { margin-top: 18px; font-size: 24px; background: #eef2f7; border-left: 6px solid #12304f; padding: 12px 18px; }
+/* title */
+.title { background: #12304f; color: #fff; display: flex; flex-direction: column; justify-content: center; }
+.title h1 { color: #fff; font-size: 56px; }
+.title p { font-size: 28px; color: #c9d4e2; margin-top: 8px; }
+.title .thanks { position: absolute; left: 56px; right: 48px; bottom: 56px; font-size: 22px; color: #e8a56f; }
+/* timeline */
+.tl { position: relative; margin-top: 4px; }
+.tl::before { content: ""; position: absolute; left: 25px; top: 30px; bottom: 30px; width: 4px; background: #d9dde3; }
+.tl .row { position: relative; display: flex; align-items: flex-start; gap: 20px; padding: 13px 0; }
+.tl .nr { flex: none; width: 54px; height: 54px; border-radius: 50%; background: #12304f; color: #fff; font-size: 26px; font-weight: 700; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; border: 4px solid #fbfaf7; }
+.tl .txt { padding-top: 2px; }
+.tl .t { font-size: 18px; font-weight: 700; color: #e8772e; }
+.tl .w { font-size: 28px; font-weight: 700; color: #12304f; line-height: 1.15; }
+.tl .s { font-size: 21px; color: #5a6676; margin-top: 2px; }
+/* table */
+table { border-collapse: collapse; width: 100%; font-size: 24px; } td, th { white-space: nowrap; }
+th, td { padding: 11px 8px; border-bottom: 1px solid #d9dde3; text-align: left; }
+th { background: #12304f; color: #fff; font-size: 20px; }
+td.n { text-align: center; font-weight: 700; }
+tr.grp td { border-top: 2px solid #12304f; }
+.big { display: flex; gap: 12px; margin-bottom: 14px; }
+.big > div { flex: 1; background: #fff; border: 2px solid #d9dde3; border-radius: 10px; padding: 10px 14px; }
+.big .k { font-size: 20px; color: #5a6676; }
+.big .v { white-space: nowrap; font-size: 34px; font-weight: 700; color: #12304f; }
+
+html,body{height:100%;overflow:hidden;background:#12304f;overscroll-behavior:none}
+#track{display:flex;width:100vw;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#track::-webkit-scrollbar{display:none}
+.page{flex:0 0 100vw;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fbfaf7}
+.page:first-child{background:#12304f}
+.slide{flex:none;transform-origin:center center}
+#dots{position:fixed;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:7px;pointer-events:none}
+#dots i{width:7px;height:7px;border-radius:50%;background:#12304f;opacity:.25}
+#dots i.on{opacity:1;background:#e8772e}
+</style></head>
+<body><div id="track">
+
+<!-- 1 -->
+<div class="page"><section class="slide title">
+  <h1>Wedstrijdflow<br>scheidsrechter volleybal</h1>
+  <p>Checklist om op terug te vallen, van aankomst tot laatste set</p>
+  <div class="thanks">Met dank aan Roy Lameir</div>
+</section></div>
+
+<!-- 2 -->
+<div class="page"><section class="slide"><div class="band"></div>
+  <div class="step">Overzicht</div>
+  <h1>De flow in één oogopslag</h1>
+  <div class="tl">
+    <div class="row"><div class="nr">1</div><div class="txt"><div class="t">≥ 20 min vooraf</div><div class="w">Aankomst</div><div class="s">Net + antennes</div></div></div>
+    <div class="row"><div class="nr">2</div><div class="txt"><div class="t">Daarna</div><div class="w">DWF-check</div><div class="s">Spelers, officials, foto's</div></div></div>
+    <div class="row"><div class="nr">3</div><div class="txt"><div class="t">Vóór inspelen</div><div class="w">Toss</div><div class="s">+ samen/apart inslaan?</div></div></div>
+    <div class="row"><div class="nr">4</div><div class="txt"><div class="t">± 15 min</div><div class="w">Inspelen</div><div class="s">10 + 10 + 1–3 min</div></div></div>
+    <div class="row"><div class="nr">5</div><div class="txt"><div class="t">Einde serveren</div><div class="w">Handen schudden</div><div class="s">Jij naast je stoel</div></div></div>
+    <div class="row"><div class="nr">6</div><div class="txt"><div class="t">3 min</div><div class="w">Klaarmaken</div><div class="s">Dan startsignaal</div></div></div>
+    <div class="row"><div class="nr">7</div><div class="txt"><div class="t">Per set</div><div class="w">Spelen</div><div class="s">2 TO · 6 wissels</div></div></div>
+    <div class="row"><div class="nr">8</div><div class="txt"><div class="t">Tussen sets</div><div class="w">3 min pauze</div><div class="s">5e set: eerst "toss"</div></div></div>
+  </div>
+  <div class="foot">2</div>
+</section></div>
+
+<!-- 3 -->
+<div class="page"><section class="slide"><div class="band"></div>
+  <div class="step">Stap 1 · Aankomst</div>
+  <h1>Net &amp; antennes</h1>
+  <ul>
+    <li><b>≥ 20 min</b> voor aanvang aanwezig</li>
+    <li>Nethoogte <b>in het midden</b> meten</li>
+    <li>Zijlijnen <b>gelijk</b>, max. <b>+2 cm</b></li>
+    <li>Antennes <b>boven de zijlijn</b> en <b>recht</b></li>
+    <li>Thuisteam hangt op, <b>jij controleert</b>
+      <span class="sub">Aanpassen via aanvoerder · zelf bijstellen mag</span></li>
+  </ul>
+  <h2 style="margin-top:22px">Nethoogtes</h2>
+  <div class="big">
+    <div><div class="k">Senioren heren</div><div class="v">2,43 m</div></div>
+    <div><div class="k">Senioren dames</div><div class="v">2,24 m</div></div>
+  </div>
+  <table>
+    <tr><th>Jeugd</th><th>Klasse</th><th style="text-align:center">Jongens</th><th style="text-align:center">Meisjes</th><th style="text-align:center">Veld</th></tr>
+    <tr class="grp"><td><b>A</b></td><td>Alle klassen</td><td class="n">2,43</td><td class="n">2,24</td><td class="n">9 × 9</td></tr>
+    <tr class="grp"><td><b>B</b></td><td>Top/Hoofd/1e</td><td class="n">2,30</td><td class="n">2,24</td><td class="n">9 × 9</td></tr>
+    <tr><td></td><td>2e / 3e</td><td class="n">2,24</td><td class="n">2,15</td><td class="n">9 × 9</td></tr>
+    <tr class="grp"><td><b>C</b></td><td>Top/Hoofd/1e</td><td class="n">2,15</td><td class="n">2,15</td><td class="n">9 × 9</td></tr>
+    <tr><td></td><td>2e / 3e</td><td class="n">2,10</td><td class="n">2,10</td><td class="n"><span class="hl">7 × 9</span></td></tr>
+  </table>
+  <div class="foot">3</div>
+</section></div>
+
+<!-- 4 -->
+<div class="page"><section class="slide"><div class="band"></div>
+  <div class="step">Stap 2</div>
+  <h1>Digitaal wedstrijdformulier (DWF)</h1>
+  <div class="cols">
+    <div>
+      <h2>Per team ingevuld?</h2>
+      <ul>
+        <li>Spelers + nummers</li>
+        <li>Aanvoerder aangeduid</li>
+        <li>Libero (indien van toepassing)</li>
+        <li>Coach / assistent-coach</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Officials</h2>
+      <ul>
+        <li>Scheidsrechter ingevoerd</li>
+        <li>Teller ingevoerd</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Spelerscontrole</h2>
+      <ul>
+        <li>Door spelers lopen in DWF</li>
+        <li>Foto = persoon die aanvoerder/coach aanwijst?</li>
+        <li>Goedkeuren</li>
+      </ul>
+      <div class="note">Invullen = taak aanvoerder/coach.<br>Jij controleert. Iets mist? <b>Laat het aanvullen.</b></div>
+    </div>
+  </div>
+  <div class="foot">4</div>
+</section></div>
+
+<!-- 5 -->
+<div class="page"><section class="slide"><div class="band"></div>
+  <div class="step">Stap 3</div>
+  <h1>Toss <span style="font-size:28px;color:#5a6676;font-weight:400">(geen muntje)</span></h1>
+  <div class="cols">
+    <div>
+      <h2>Uitvoeren</h2>
+      <ul>
+        <li>Beide aanvoerders erbij</li>
+        <li><b>Uitteam</b> kiest één van:
+          <span class="sub">service · ontvangst · speelveld</span></li>
+        <li>Ander team krijgt de resterende keuze</li>
+        <li>Beslissende set: <b>thuisteam</b> eerste keuze</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Direct na de toss</h2>
+      <ul>
+        <li>Vragen: <b>samen of apart inslaan?</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot">5</div>
+</section></div>
+
+<!-- 6 -->
+<div class="page"><section class="slide"><div class="band"></div>
+  <div class="step">Stap 4</div>
+  <h1>Inspelen</h1>
+  <div class="cols">
+    <div>
+      <h2>Tijden (vuistregel) <span class="r">aanvang 12:30</span></h2>
+      <ul class="timed">
+        <li>Warming-up <b>10 min</b><span class="tm">~12:00</span></li>
+        <li>Inslaan samen: <b>2 × 5 min</b> (links + rechts)<span class="tm">~12:15</span></li>
+        <li>Inslaan apart: <b>5 min</b> per team</li>
+        <li>Serveren <b>1 min</b> <span class="sub">2–3 min is in de praktijk ok</span><span class="tm">~12:25</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Ondertussen</h2>
+      <ul>
+        <li><b>Wedstrijdbal</b> kiezen
+          <span class="sub">geen goedkeuring van teams nodig</span></li>
+        <li>Fluitje, kaarten, pen klaar</li>
+        <li>Teller op zijn plek?</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot">6</div>
+</section></div>
+
+<!-- 7 -->
+<div class="page"><section class="slide"><div class="band"></div>
+  <div class="step">Stap 5</div>
+  <h1>Start van de wedstrijd</h1>
+  <ul>
+    <li>Einde serveren → <b>fluiten</b></li>
+    <li><b>Handen schudden</b>: jij naast je stoel, spelers komen langs</li>
+    <li><b>3 min</b> om klaar te maken</li>
+    <li><b>Startsignaal</b> → spelers het veld in</li>
+    <li>Beide aanvoerders: <b>klaar?</b></li>
+    <li>Oogcontact met <b>teller</b>: klaar?</li>
+    <li>Fluiten voor eerste service</li>
+  </ul>
+  <div class="foot">7</div>
+</section></div>
+
+<!-- 8 -->
+<div class="page"><section class="slide"><div class="band"></div>
+  <div class="step">Tijdens de sets</div>
+  <h1>Time-outs, wissels, pauzes</h1>
+  <div class="cols">
+    <div>
+      <h2>Time-outs</h2>
+      <ul>
+        <li><b>2 per team per set</b>, 30 sec</li>
+        <li>Team eerder klaar? Mag eerder einde fluiten <span class="sub">15.4.1</span></li>
+        <li>Spelers mogen al opstellen en wachten <span class="sub">15.4.2</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Tussen sets</h2>
+      <ul>
+        <li><b>3 min</b> pauze</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Wissels <span style="font-weight:400;font-size:18px;color:#5a6676">(15.6.1 / 15.6.2)</span></h2>
+      <ul>
+        <li><b>6 per team per set</b></li>
+        <li>Basisspeler eruit → mag terug, <b>alleen op eigen plek</b></li>
+        <li>Wisselspeler erin → kan er alleen uit voor <b>diezelfde basisspeler</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot">8</div>
+</section></div>
+
+<!-- 9 -->
+<div class="page"><section class="slide"><div class="band"></div>
+  <div class="step">Indien nodig</div>
+  <h1>Beslissende 5e set</h1>
+  <ul>
+    <li>Direct na einde 4e set: <b>nieuwe "toss"</b></li>
+    <li><b>Thuisteam</b> heeft eerste keuze
+      <span class="sub">service · ontvangst · speelveld</span></li>
+    <li>Speelhelft: geen wissel, tenzij een aanvoerder daarvoor kiest</li>
+    <li>Daarna weer <b>3 min</b> voorbereiding</li>
+  </ul>
+  <div class="foot">9</div>
+</section></div>
+
+<!-- 10 -->
+<div class="page"><section class="slide"><div class="band"></div>
+  <div class="step">Uitzondering</div>
+  <h1>Jeugd C · 2e &amp; 3e klasse</h1>
+  <div class="big">
+    <div><div class="k">Nethoogte</div><div class="v">2,10 m</div></div>
+    <div><div class="k">Veld</div><div class="v">7 × 9 m</div></div>
+    <div><div class="k">Service per beurt</div><div class="v">max. 3×</div></div>
+  </div>
+  <ul>
+    <li>Na 3 services: <b>verplicht doordraaien</b> <span class="sub">3.1.3, aanvulling op 7.6</span></li>
+    <li>Service <b>achter de achterlijn</b></li>
+  </ul>
+  <div class="foot">10</div>
+</section></div>
+
+<!-- 11 -->
+<div class="page"><section class="slide"><div class="band"></div>
+  <div class="step">Fluiten</div>
+  <h1>Focus &amp; houding</h1>
+  <div class="cols">
+    <div>
+      <h2>Waar op letten</h2>
+      <ul>
+        <li><b>In / uit</b></li>
+        <li><b>Netfouten</b></li>
+        <li><b>Voetfouten</b></li>
+        <li>Techniek: grove lijn</li>
+        <li><b>Spelverdeler</b> vanuit achterveld? Let op aanvallen boven netrand</li>
+        <li>Opstellingsfouten: <b>nu niet</b> op focussen</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Ritme</h2>
+      <ul>
+        <li><b>Fluit → tel 2/3 → gebaar</b></li>
+        <li>Rustig blijven, niet alles willen zien</li>
+        <li>Emotie van spelers ≠ persoonlijk</li>
+        <li>Doel = <b>spelplezier</b>, voel het niveau aan</li>
+        <li>Twijfel? Op tijd <b>hulp vragen</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot">11</div>
+</section></div>
+
+</div><div id="dots"></div>
+<script>
+const t=document.getElementById('track'),pages=[...t.children],d=document.getElementById('dots');
+pages.forEach(()=>d.appendChild(document.createElement('i')));
+function fit(){const s=Math.min(innerWidth/720,innerHeight/1280);document.querySelectorAll('.slide').forEach(e=>{e.style.transform='scale('+s+')';e.style.margin=(-(1280*(1-s))/2)+'px '+(-(720*(1-s))/2)+'px'});}
+function mark(){const i=Math.round(t.scrollLeft/innerWidth);[...d.children].forEach((x,j)=>x.classList.toggle('on',j===i));}
+addEventListener('resize',()=>{const i=Math.round(t.scrollLeft/innerWidth);fit();t.scrollLeft=i*innerWidth;});
+t.addEventListener('scroll',mark,{passive:true});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')t.scrollBy({left:innerWidth,behavior:'smooth'});if(e.key==='ArrowLeft')t.scrollBy({left:-innerWidth,behavior:'smooth'});});
+fit();mark();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
+</script></body></html>
